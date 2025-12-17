@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>My Biodata - Vintage Theme</title>
+  <style>
+    body {
+      font-family: Georgia, 'Times New Roman', serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #F5EFE6; /* cream vintage */
+    }
+
+    .container {
+      width: 600px;
+      border: 4px solid #4A3F35; /* coklat tua */
+      background: #FAF3E0; /* kertas tua */
+      display: grid;
+      grid-template-rows: 80px 200px 120px;
+      box-shadow: 6px 6px 0px #C9A66B; /* bayangan vintage */
+    }
+
+    .header {
+      border-bottom: 4px solid #4A3F35;
+      background: #7D5A50; /* coklat kopi */
+      color: #FAF3E0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 22px;
+      letter-spacing: 2px;
+    }
+
+    .middle {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      border-bottom: 4px solid #4A3F35;
+    }
+
+    .photo {
+      border-right: 4px solid #4A3F35;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: #5A4A42;
+      background: #EFE1C6;
+    }
+
+    .desc {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: #5A4A42;
+      background: #F5EFE6;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .bottom {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    .box {
+      border-right: 4px solid #4A3F35;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: #4B3A2F;
+      background: #D8CFC4;
+    }
+
+    .box:last-child {
+      border-right: none;
+    }
+    /* Modal for image popup */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0,0,0,0.8);
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-content {
+      max-width: 90%;
+      max-height: 90%;
+      box-shadow: 0 0 10px #000;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      color: #fff;
+      font-size: 40px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="header">Hingga menjadi qin shi huang mengkritik pemerintah adalah jalan hidup saya "hao".</div>
+
+    <div class="middle">
+      <div class="photo">
+        <!-- Replace 'FOTO PROFIL.jpg' with your actual image filename in the same folder -->
+        <img id="profileImg" src="FOTO PROFIL.jpg" alt="Foto Profil" style="max-width:60%;cursor:pointer;" />
+      </div>
+      <div class="desc"> Di waktu luang, saya senang menonton anime dan bermain game untuk hiburan serta melatih kemampuan berpikir dan strategi. Lebih tepatnya, mencari inspirasi mengkritik pemerintah, dan cari fav chara (qin shi huang buat sekarang)</div>
+    </div>
+
+    <div class="bottom">
+      <div class="box"> Sleepy.ellii</div>
+      <div class="box"> Nonton anime dan main game </div>
+      <div class="box"> Dave the diver</div>
+    </div>
+  </div>
+
+  <!-- Image modal -->
+  <div id="imgModal" class="modal">
+    <span class="modal-close" id="modalClose">&times;</span>
+    <img class="modal-content" id="modalImg">
+    <div id="caption" style="color:#fff; text-align:center; margin-top:10px"></div>
+  </div>
+
+  <script>
+    // Image popup logic
+    (function(){
+      var img = document.getElementById('profileImg');
+      var modal = document.getElementById('imgModal');
+      var modalImg = document.getElementById('modalImg');
+      var caption = document.getElementById('caption');
+      var closeBtn = document.getElementById('modalClose');
+
+      if (!img) return; // no image present
+
+      img.addEventListener('click', function(){
+        modal.style.display = 'flex';
+        modalImg.src = img.src;
+        caption.textContent = img.alt || '';
+      });
+
+      closeBtn.addEventListener('click', function(){
+        modal.style.display = 'none';
+      });
+
+      // Close when clicking outside the image
+      modal.addEventListener('click', function(e){
+        if (e.target === modal) modal.style.display = 'none';
+      });
+
+      // Close on ESC
+      document.addEventListener('keydown', function(e){
+        if (e.key === 'Escape') modal.style.display = 'none';
+      });
+    })();
+  </script>
+
+</body>
+</html>
+
